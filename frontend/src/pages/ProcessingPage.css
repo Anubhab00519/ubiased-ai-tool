@@ -1,0 +1,167 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ProcessingPage.css
+═══════════════════════════════════════════════════════════════════ */
+.processing-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-base);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px;
+}
+
+.processing-bg-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(79,142,247,0.1), transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.processing-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 56px 48px;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.processing-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+/* ── Spinner ── */
+.processing-spinner-wrap {
+  position: relative;
+  width: 80px; height: 80px;
+  margin: 0 auto 32px;
+}
+.processing-spinner {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+.processing-spinner-inner {
+  position: absolute;
+  inset: 10px;
+  border: 3px solid transparent;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite reverse;
+}
+
+.processing-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.processing-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* ── Progress ── */
+.processing-progress {
+  margin-bottom: 6px;
+}
+.processing-pct {
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-align: right;
+  margin-bottom: 28px;
+}
+
+/* ── Steps ── */
+.processing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 32px;
+  text-align: left;
+}
+.p-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+.p-step--done {
+  opacity: 0.5;
+}
+.p-step--active {
+  background: rgba(79,142,247,0.08);
+  border: 1px solid rgba(79,142,247,0.2);
+}
+.p-step--pending {
+  opacity: 0.3;
+}
+.p-step__icon {
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.p-step--done .p-step__icon {
+  background: var(--low-bg);
+  color: var(--low);
+  font-weight: 700;
+}
+.p-step--active .p-step__icon {
+  background: rgba(79,142,247,0.15);
+  color: var(--primary);
+}
+.p-step__spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+.p-step__label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.p-step--active .p-step__label {
+  color: var(--text-primary);
+}
+
+/* ── File Info ── */
+.processing-file-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .processing-card { padding: 36px 24px; }
+}
